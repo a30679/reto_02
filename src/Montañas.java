@@ -41,7 +41,12 @@ public class Montañas {
 
         System.out.println("El valor seleccionado es: " + valor);
 
-        comprobarVecinos(matriz, x, y);
+        if (comprobarPico(matriz, x, y)){
+            System.out.println("El punto es un pico");
+        }else {
+            System.out.println("El punto NO es un pico");
+        }
+
     }
 
     public static int pedirTamano(Scanner sc){
@@ -73,8 +78,17 @@ public class Montañas {
             System.out.println();
         }
     }
-    public static void comprobarVecinos(int[][] matriz, int x, int y){
+    public static boolean comprobarPico(int[][] matriz, int x, int y){
+        boolean esPico = true;
 
+        for (int i = x -1; i <= x+1; i++){
+            for (int j = y -1; j <= y+1; j++){
+                if(matriz[i][j] < matriz[x][y]){
+                    esPico = true;
+                }
+            }
+        }
+        return esPico;
     }
 
 }
