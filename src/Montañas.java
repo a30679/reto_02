@@ -52,7 +52,11 @@ public class Montañas {
             System.out.println("El punto NO es un valle");
         }
 
-        comprobarMeseta(matriz, x, y, valor);
+        if (comprobarMeseta(matriz, x, y)){
+            System.out.println("El punto es meseta");
+        }else {
+            System.out.println("El punto NO es meseta");
+        }
     }
     public static int pedirTamano(Scanner sc){
         int t;
@@ -90,7 +94,7 @@ public class Montañas {
             for (int j = y - 1; j <= y + 1; j++) {
                 if (i != x || j != y) {
                     if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
-                        if (matriz[i][j] >= matriz[x][y]) {
+                        if (matriz[i][j] > matriz[x][y]) {
                             esPico = false;
                         }
                     }
@@ -106,7 +110,7 @@ public class Montañas {
             for (int j = y - 1; j <= y + 1; j++) {
                 if (i != x || j != y) {
                     if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
-                        if (matriz[i][j] <= matriz[x][y]) {
+                        if (matriz[i][j] < matriz[x][y]) {
                             esValle = false;
                         }
                     }
@@ -116,10 +120,10 @@ public class Montañas {
         return esValle;
     }
     public static boolean comprobarMeseta(int[][] matriz, int x, int y){
-        boolean esMeseta = true;
+        boolean esMeseta = false;
         int cantidad = 0;
-        int suma = 0;
-        double media = 0;
+        int contadorIguales = 0;
+        double suma = 0;
 
         for (int i = x -1; i <= x + 1; i++){
             for (int j = y -1; j <= y + 1; j++){
@@ -127,15 +131,21 @@ public class Montañas {
                     if (i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
                         suma += matriz[i][j];
                         cantidad++;
+
+                        if (i != x || j != y){
+                            if (matriz[i][x] == matriz[j][y]){
+                                contadorIguales++;
+                            }
+                        }
                     }
                 }
             }
         }
-        if (cantidad > 0){
-            media = (double) suma / cantidad;
-        }
-        if (media = matriz[x][y]){
 
+        double media = (double) suma / cantidad;
+        if((contadorIguales >= 3) || (suma == matriz[x][y])){
+            esMeseta = true;
         }
+        return esMeseta;
     }
 }
