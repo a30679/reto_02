@@ -46,9 +46,14 @@ public class Montañas {
         }else {
             System.out.println("El punto NO es un pico");
         }
+        if (comprobarValle(matriz, x, y)){
+            System.out.println("El punto es un valle");
+        }else {
+            System.out.println("El punto NO es un valle");
+        }
 
+        comprobarMeseta(matriz, x, y, valor);
     }
-
     public static int pedirTamano(Scanner sc){
         int t;
 
@@ -78,17 +83,59 @@ public class Montañas {
             System.out.println();
         }
     }
-    public static boolean comprobarPico(int[][] matriz, int x, int y){
+    public static boolean comprobarPico(int[][] matriz, int x, int y) {
         boolean esPico = true;
 
-        for (int i = x -1; i <= x+1; i++){
-            for (int j = y -1; j <= y+1; j++){
-                if(matriz[i][j] < matriz[x][y]){
-                    esPico = true;
+        for (int i = x - 1; i <= x + 1; i++) {
+            for (int j = y - 1; j <= y + 1; j++) {
+                if (i != x || j != y) {
+                    if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
+                        if (matriz[i][j] >= matriz[x][y]) {
+                            esPico = false;
+                        }
+                    }
                 }
             }
         }
         return esPico;
     }
+    public static boolean comprobarValle(int[][] matriz, int x, int y) {
+        boolean esValle = true;
 
+        for (int i = x - 1; i <= x + 1; i++) {
+            for (int j = y - 1; j <= y + 1; j++) {
+                if (i != x || j != y) {
+                    if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
+                        if (matriz[i][j] <= matriz[x][y]) {
+                            esValle = false;
+                        }
+                    }
+                }
+            }
+        }
+        return esValle;
+    }
+    public static boolean comprobarMeseta(int[][] matriz, int x, int y){
+        boolean esMeseta = true;
+        int cantidad = 0;
+        int suma = 0;
+        double media = 0;
+
+        for (int i = x -1; i <= x + 1; i++){
+            for (int j = y -1; j <= y + 1; j++){
+                if (i != x || j != y){
+                    if (i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
+                        suma += matriz[i][j];
+                        cantidad++;
+                    }
+                }
+            }
+        }
+        if (cantidad > 0){
+            media = (double) suma / cantidad;
+        }
+        if (media = matriz[x][y]){
+
+        }
+    }
 }
