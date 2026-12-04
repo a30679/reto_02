@@ -16,14 +16,16 @@ public class kaprekar {
                 boolean kaprekar = false;
                 for (int i = 1; i <= numero.length () -1; i++)
                 {
+                    //Separamos el número en dos. izquierda y derecha. Comando buscado en internet.
                     String izquierda = numero.substring(0, i);
                     String derecha = numero.substring(i);
 
+                    // Convertimos los dos String a enteros
                     int numeroIzq = Integer.parseInt(izquierda);
                     int numeroDcha =Integer.parseInt(derecha);
 
-                    if (numeroIzq + numeroDcha == n && numeroDcha != 0)
-                    {
+                    //comprobación si kaprekar
+                    if (numeroIzq + numeroDcha == n && numeroDcha != 0){
                         kaprekar = true;
                     }
                 }
