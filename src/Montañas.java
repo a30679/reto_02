@@ -58,6 +58,7 @@ public class Montañas {
             System.out.println("El punto NO es meseta");
         }
     }
+    /* pedimos un número mayor que 0 y devolvemos la matriz */
     public static int pedirTamano(Scanner sc){
         int t;
 
@@ -72,6 +73,7 @@ public class Montañas {
 
         return t;
     }
+    /* recorremos toda la matriz con dos bucles y la rellenamos de manera aleatoria con números hasta el 9*/
     public static void rellenarMatriz(int[][] matriz, Random random){
         for (int i = 0; i < matriz.length; i++){
             for (int j = 0; j < matriz.length; j++){
@@ -79,6 +81,7 @@ public class Montañas {
             }
         }
     }
+    /* mostramos la matriz */
     public static void mostrarMatriz(int[][] matriz){
         for (int i = 0; i < matriz.length; i++){
             for (int j = 0; j < matriz.length; j++){
@@ -87,12 +90,16 @@ public class Montañas {
             System.out.println();
         }
     }
+    /* Vemos si hay números más grandes en sus 8 vecinos */
     public static boolean comprobarPico(int[][] matriz, int x, int y) {
+        //suponemos de primeras que el punto es un pico
         boolean esPico = true;
 
         for (int i = x - 1; i <= x + 1; i++) {
             for (int j = y - 1; j <= y + 1; j++) {
+                //aquí eliminamos la opción de que se checkee a sí mismo
                 if (i != x || j != y) {
+                    // Comprobamos que el vecino esté dentro de la matriz
                     if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
                         if (matriz[i][j] > matriz[x][y]) {
                             esPico = false;
@@ -104,11 +111,14 @@ public class Montañas {
         return esPico;
     }
     public static boolean comprobarValle(int[][] matriz, int x, int y) {
+        //suponemos de primeras que el punto es un valle
         boolean esValle = true;
 
         for (int i = x - 1; i <= x + 1; i++) {
             for (int j = y - 1; j <= y + 1; j++) {
+                //aquí eliminamos la opción de que se checkee a sí mismo
                 if (i != x || j != y) {
+                    // Comprobamos que el vecino esté dentro de la matriz
                     if ( i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
                         if (matriz[i][j] < matriz[x][y]) {
                             esValle = false;
@@ -119,32 +129,41 @@ public class Montañas {
         }
         return esValle;
     }
-    public static boolean comprobarMeseta(int[][] matriz, int x, int y){
+    public static boolean comprobarMeseta(int[][] matriz, int x, int y) {
         boolean esMeseta = false;
         int cantidad = 0;
         int contadorIguales = 0;
         double suma = 0;
 
-        for (int i = x -1; i <= x + 1; i++){
-            for (int j = y -1; j <= y + 1; j++){
-                if (i != x || j != y){
-                    if (i >= 0 && i < matriz.length && j >= 0 && j < matriz.length){
+        // Recorremos las posiciones que rodean a la coordenada
+        for (int i = x - 1; i <= x + 1; i++) {
+            for (int j = y - 1; j <= y + 1; j++) {
+                //aquí eliminamos la opción de que se checkee a sí mismo
+                if (i != x || j != y) {
+                    // Comprobamos que el vecino esté dentro de la matriz
+                    if (i >= 0 && i < matriz.length &&
+                            j >= 0 && j < matriz[i].length) {
                         suma += matriz[i][j];
                         cantidad++;
-
-                        if (i != x || j != y){
-                            if (matriz[i][x] == matriz[j][y]){
-                                contadorIguales++;
-                            }
+                        // Comprobamos si es igual al valor del punto que queremos comprobar
+                        if (matriz[i][j] == matriz[x][y]) {
+                            contadorIguales++;
                         }
                     }
                 }
             }
         }
+        // Calculamos la media de los vecinos
+        if (cantidad > 0) {
+            double media = suma / cantidad;
+            // Sumamos 0.5 para poder redondear, ya que al sólo leer enteros, si sumamos 0.5. todos los decimales por
+            //encima de .5, pasarán al siguiente entero.
+            int mediaRedondeada = (int) (media + 0.5);
 
-        double media = (double) suma / cantidad;
-        if((contadorIguales >= 3) || (suma == matriz[x][y])){
-            esMeseta = true;
+            // Comprobamos las dos condiciones de meseta
+            if (mediaRedondeada == matriz[x][y] || contadorIguales >= 3) {
+                esMeseta = true;
+            }
         }
         return esMeseta;
     }
